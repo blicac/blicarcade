@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="BlicArcade">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
+  <title>Sudoku — BlicArcade</title>
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='96' y='96' width='144' height='144' rx='32' fill='%23ffffff' fill-opacity='0.95'/%3E%3Crect x='272' y='96' width='144' height='144' rx='32' fill='%23ffffff' fill-opacity='0.45'/%3E%3Crect x='96' y='272' width='144' height='144' rx='32' fill='%23ffffff' fill-opacity='0.45'/%3E%3Crect x='272' y='272' width='144' height='144' rx='32' fill='%23ffffff' fill-opacity='0.95'/%3E%3Ccircle cx='168' cy='168' r='28' fill='%234f46e5'/%3E%3Cpath d='M322 344h44M344 322v44' stroke='%230891b2' stroke-width='20' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div class="top-left">
+        <a class="top-btn back-btn" href="../../index.html" aria-label="Back">
+          <span aria-hidden="true">←</span> Back
+        </a>
+        <button type="button" class="icon-btn" id="btn-undo" aria-label="Undo" title="Undo" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 14L4 9l5-5"/>
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+          </svg>
+        </button>
+        <button type="button" class="top-btn check-btn" id="btn-check" aria-label="Check for duplicates" title="Check for duplicates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <span id="check-label">Check</span>
+        </button>
+        <button type="button" class="top-btn hold-btn" id="btn-new" aria-label="Hold 3 seconds for new game" title="Hold 3s for new game">
+          <span class="hold-fill" aria-hidden="true"></span>
+          <span class="hold-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <path d="M21 3v6h-6"/>
+            </svg>
+            <span id="new-label">New</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="top-right">
+        <span class="timer-pill" id="timer">0:00</span>
+        <button type="button" class="icon-btn settings-btn" id="btn-settings" aria-label="Settings" aria-haspopup="true" aria-expanded="false" aria-controls="settings-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span class="settings-dot" id="settings-dot" hidden></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Settings Popover Menu -->
+    <div class="menu-backdrop" id="settings-backdrop" hidden></div>
+    <aside class="settings-menu" id="settings-menu" role="dialog" aria-label="Game Settings" hidden>
+      <div class="menu-section">
+        <div class="menu-section-head">
+          <span class="menu-label">Board</span>
+          <span class="menu-best" id="best-time">★ --:--</span>
+        </div>
+        <div class="segmented-2" role="tablist" aria-label="Board size">
+          <button type="button" class="seg-btn size-btn" data-size="9" role="tab" aria-selected="true">9×9</button>
+          <button type="button" class="seg-btn size-btn" data-size="4" role="tab" aria-selected="false">4×4</button>
+        </div>
+      </div>
+
+      <div class="menu-section">
+        <div class="menu-section-head">
+          <span class="menu-label">Level</span>
+        </div>
+        <div class="difficulty-grid" role="tablist" aria-label="Difficulty">
+          <button type="button" class="seg-btn diff-btn" data-difficulty="superEasy" role="tab" aria-selected="false">Super Easy</button>
+          <button type="button" class="seg-btn diff-btn" data-difficulty="easy" role="tab" aria-selected="true">Easy</button>
+          <button type="button" class="seg-btn diff-btn" data-difficulty="medium" role="tab" aria-selected="false">Medium</button>
+          <button type="button" class="seg-btn diff-btn" data-difficulty="hard" role="tab" aria-selected="false">Hard</button>
+        </div>
+      </div>
+
+      <div class="menu-divider"></div>
+
+      <button type="button" class="menu-toggle" id="btn-notes" role="switch" aria-checked="false">
+        <span class="menu-toggle-text">
+          <strong>Notes</strong>
+          <small>Pencil candidates</small>
+        </span>
+        <span class="switch" aria-hidden="true"><span class="switch-thumb"></span></span>
+      </button>
+
+      <button type="button" class="menu-toggle" id="btn-tips" role="switch" aria-checked="false">
+        <span class="menu-toggle-text">
+          <strong>Tips</strong>
+          <small>Show valid numbers &amp; hints</small>
+        </span>
+        <span class="switch" aria-hidden="true"><span class="switch-thumb"></span></span>
+      </button>
+    </aside>
+
+    <main class="board-wrap">
+      <div class="board" id="board" role="grid" aria-label="Sudoku board"></div>
+    </main>
+
+    <!-- Live Tip Bar (hidden by default when Tips is OFF) -->
+    <div class="tip-bar" id="tip-bar" hidden>
+      <span class="tip-text" id="tip-text"></span>
+      <button type="button" class="tip-hint-btn" id="btn-next-tip">Hint</button>
+    </div>
+
+    <section class="controls" aria-label="Number pad">
+      <div class="numpad" id="numpad">
+        <button type="button" class="num-btn" data-num="1">1<span class="num-count"></span></button>
+        <button type="button" class="num-btn" data-num="2">2<span class="num-count"></span></button>
+        <button type="button" class="num-btn" data-num="3">3<span class="num-count"></span></button>
+        <button type="button" class="num-btn" data-num="4">4<span class="num-count"></span></button>
+        <button type="button" class="num-btn" data-num="5">5<span class="num-count"></span></button>
+        <button type="button" class="num-btn" data-num="6">6<span class="num-count"></span></button>
+        <button type="button" class="num-btn" data-num="7">7<span class="num-count"></span></button>
+        <button type="button" class="num-btn" data-num="8">8<span class="num-count"></span></button>
+        <button type="button" class="num-btn" data-num="9">9<span class="num-count"></span></button>
+        <button type="button" class="num-btn num-btn--erase" id="btn-erase" aria-label="Erase">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+            <line x1="18" y1="9" x2="12" y2="15"/>
+            <line x1="12" y1="9" x2="18" y2="15"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Victory Overlay -->
+  <div class="modal-backdrop" id="win-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <div class="win-icon" aria-hidden="true">★</div>
+      <h2 class="win-title" id="win-title">Puzzle Solved!</h2>
+      <p class="win-subtitle" id="win-subtitle"></p>
+      <div class="win-stats">
+        <div class="win-stat">
+          <span class="win-stat-label">Time</span>
+          <strong class="win-stat-value" id="win-time">0:00</strong>
+        </div>
+        <div class="win-stat">
+          <span class="win-stat-label">Best</span>
+          <strong class="win-stat-value" id="win-best">0:00</strong>
+        </div>
+      </div>
+      <div class="win-actions">
+        <button type="button" class="primary-btn" id="btn-play-again">Play Again</button>
+        <a class="secondary-btn" href="../../index.html">Back</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="BlicArcade">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
+  <title>BlicArcade</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='96' y='96' width='144' height='144' rx='32' fill='%23ffffff' fill-opacity='0.95'/%3E%3Crect x='272' y='96' width='144' height='144' rx='32' fill='%23ffffff' fill-opacity='0.45'/%3E%3Crect x='96' y='272' width='144' height='144' rx='32' fill='%23ffffff' fill-opacity='0.45'/%3E%3Crect x='272' y='272' width='144' height='144' rx='32' fill='%23ffffff' fill-opacity='0.95'/%3E%3Ccircle cx='168' cy='168' r='28' fill='%234f46e5'/%3E%3Cpath d='M322 344h44M344 322v44' stroke='%230891b2' stroke-width='20' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='96' y='96' width='144' height='144' rx='32' fill='%23ffffff' fill-opacity='0.95'/%3E%3Crect x='272' y='96' width='144' height='144' rx='32' fill='%23ffffff' fill-opacity='0.45'/%3E%3Crect x='96' y='272' width='144' height='144' rx='32' fill='%23ffffff' fill-opacity='0.45'/%3E%3Crect x='272' y='272' width='144' height='144' rx='32' fill='%23ffffff' fill-opacity='0.95'/%3E%3Ccircle cx='168' cy='168' r='28' fill='%234f46e5'/%3E%3Cpath d='M322 344h44M344 322v44' stroke='%230891b2' stroke-width='20' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="hub-container">
+    <header class="hub-header">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4f46e5"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="112" fill="url(#brandGrad)"/>
+          <rect x="96" y="96" width="144" height="144" rx="32" fill="#ffffff" fill-opacity="0.95"/>
+          <rect x="272" y="96" width="144" height="144" rx="32" fill="#ffffff" fill-opacity="0.45"/>
+          <rect x="96" y="272" width="144" height="144" rx="32" fill="#ffffff" fill-opacity="0.45"/>
+          <rect x="272" y="272" width="144" height="144" rx="32" fill="#ffffff" fill-opacity="0.95"/>
+          <circle cx="168" cy="168" r="28" fill="#4f46e5"/>
+          <path d="M322 344h44M344 322v44" stroke="#0891b2" stroke-width="20" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1 class="brand-name">BlicArcade</h1>
+          <p class="hub-subtitle">Pick a game</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="arcade-grid" aria-label="Games">
+      <!-- Game Card: Sudoku -->
+      <a class="game-card" href="./games/sudoku/index.html" data-game="sudoku">
+        <div class="game-thumb game-thumb--sudoku">
+          <span class="game-badge" id="sudoku-status" hidden>Resume</span>
+          <svg viewBox="0 0 180 180" fill="none" aria-hidden="true">
+            <rect x="10" y="10" width="160" height="160" rx="22" fill="#ffffff" fill-opacity="0.96"/>
+            <line x1="63.3" y1="22" x2="63.3" y2="158" stroke="#c7d2fe" stroke-width="3"/>
+            <line x1="116.6" y1="22" x2="116.6" y2="158" stroke="#c7d2fe" stroke-width="3"/>
+            <line x1="22" y1="63.3" x2="158" y2="63.3" stroke="#c7d2fe" stroke-width="3"/>
+            <line x1="22" y1="116.6" x2="158" y2="116.6" stroke="#c7d2fe" stroke-width="3"/>
+            <rect x="65" y="65" width="50" height="50" rx="8" fill="#eef2ff"/>
+            <text x="38" y="49" text-anchor="middle" fill="#1e1b4b" font-size="26" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, sans-serif">5</text>
+            <text x="142" y="49" text-anchor="middle" fill="#4f46e5" font-size="26" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, sans-serif">9</text>
+            <text x="90" y="100" text-anchor="middle" fill="#4f46e5" font-size="28" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, sans-serif">7</text>
+            <text x="38" y="148" text-anchor="middle" fill="#0891b2" font-size="26" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, sans-serif">3</text>
+            <text x="142" y="148" text-anchor="middle" fill="#1e1b4b" font-size="26" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, sans-serif">1</text>
+          </svg>
+        </div>
+        <div class="game-meta">
+          <h2 class="game-title">Sudoku</h2>
+          <p class="game-info">
+            <span>Logic Puzzle</span>
+            <span class="game-best" id="sudoku-best"></span>
+          </p>
+        </div>
+      </a>
+
+      <!-- Game Card: Paper Glide -->
+      <a class="game-card" href="./games/paper-glide/index.html" data-game="paper-glide">
+        <div class="game-thumb game-thumb--paper-glide">
+          <svg viewBox="0 0 180 180" fill="none" aria-hidden="true">
+            <path d="M22 152 A68 68 0 0 1 158 152" stroke="#F7B7B7" stroke-width="10" stroke-linecap="round"/>
+            <path d="M32 152 A58 58 0 0 1 148 152" stroke="#FAD9B4" stroke-width="10" stroke-linecap="round"/>
+            <path d="M42 152 A48 48 0 0 1 138 152" stroke="#FBF0B5" stroke-width="10" stroke-linecap="round"/>
+            <path d="M52 152 A38 38 0 0 1 128 152" stroke="#BDE5D2" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="34" cy="148" r="16" fill="#FFFFFF"/>
+            <circle cx="50" cy="152" r="13" fill="#FFFFFF"/>
+            <circle cx="146" cy="148" r="16" fill="#FFFFFF"/>
+            <circle cx="130" cy="152" r="13" fill="#FFFFFF"/>
+            <path d="M20 78 Q50 86 78 72" stroke="#FFFFFF" stroke-width="3.5" stroke-dasharray="6 7" stroke-linecap="round" stroke-opacity="0.85"/>
+            <polygon points="140,48 64,60 88,75" fill="#FAF6EE"/>
+            <polygon points="140,48 88,75 82,94" fill="#E8E1D5"/>
+            <polygon points="140,48 88,75 99,83" fill="#D5CFC4"/>
+          </svg>
+        </div>
+        <div class="game-meta">
+          <h2 class="game-title">Paper Glide</h2>
+          <p class="game-info">
+            <span>Sky Arcade</span>
+            <span class="game-best" id="paperglide-best"></span>
+          </p>
+        </div>
+      </a>
+
+      <!-- Game Card: Chomp Town -->
+      <a class="game-card" href="./games/chomp-town/index.html" data-game="chomp-town">
+        <div class="game-thumb game-thumb--chomp-town">
+          <svg viewBox="0 0 180 180" fill="none" aria-hidden="true">
+            <rect x="0" y="76" width="180" height="28" fill="#F8F2E4"/>
+            <rect x="0" y="82" width="180" height="16" fill="#C9D6E3"/>
+            <line x1="6" y1="90" x2="174" y2="90" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="10 10"/>
+            <!-- Cute monster -->
+            <circle cx="62" cy="52" r="14" fill="#7C6CF6"/>
+            <circle cx="62" cy="128" r="14" fill="#7C6CF6"/>
+            <circle cx="78" cy="90" r="44" fill="#8E7CF6"/>
+            <path d="M84 90 L120 68 A44 44 0 0 1 120 112 Z" fill="#4C1D4F"/>
+            <circle cx="100" cy="90" r="9" fill="#F472B6"/>
+            <circle cx="88" cy="72" r="9" fill="#FFFFFF"/>
+            <circle cx="91" cy="72" r="4.5" fill="#1E293B"/>
+            <circle cx="88" cy="108" r="9" fill="#FFFFFF"/>
+            <circle cx="91" cy="108" r="4.5" fill="#1E293B"/>
+            <!-- Snacks ahead -->
+            <circle cx="144" cy="72" r="10" fill="#F45B69"/>
+            <circle cx="144" cy="62" r="3.5" fill="#4ADE80"/>
+            <polygon points="164,106 136,96 136,116" fill="#FDE047"/>
+            <circle cx="144" cy="106" r="2.8" fill="#EF4444"/>
+          </svg>
+        </div>
+        <div class="game-meta">
+          <h2 class="game-title">Chomp Town</h2>
+          <p class="game-info">
+            <span>Grow &amp; Chomp</span>
+            <span class="game-best" id="chomptown-best"></span>
+          </p>
+        </div>
+      </a>
+
+      <!-- Game Card: Simple Chess -->
+      <a class="game-card" href="./games/chess/index.html" data-game="chess">
+        <div class="game-thumb game-thumb--chess">
+          <span class="game-badge" id="chess-status" hidden>Resume</span>
+          <svg viewBox="0 0 180 180" fill="none" aria-hidden="true">
+            <rect x="14" y="14" width="152" height="152" rx="22" fill="#DCEBF5"/>
+            <rect x="24" y="24" width="66" height="66" rx="6" fill="#FAF6EE"/>
+            <rect x="90" y="24" width="66" height="66" rx="6" fill="#8CBCE0"/>
+            <rect x="24" y="90" width="66" height="66" rx="6" fill="#8CBCE0"/>
+            <rect x="90" y="90" width="66" height="66" rx="6" fill="#FAF6EE"/>
+            <!-- Light Knight -->
+            <g transform="translate(30, 30) scale(1.2)">
+              <path d="M14 38v-3c0-4 3-7 5-10-2 0-5 1-7 1-1.5 0-2.5-1.5-1.5-3.5l5-9.5L15 9l4 2.5c3-1.5 7.5-1.5 10.5 1 3.5 3 4.5 8 4 14.5l-1.5 11H14z" fill="#FAF6EE" stroke="#5A6E82" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="19" cy="16.5" r="1.5" fill="#5A6E82"/>
+              <rect x="12" y="35" width="22" height="4" rx="2" fill="#FAF6EE" stroke="#5A6E82" stroke-width="1.8"/>
+            </g>
+            <!-- Dark King -->
+            <g transform="translate(96, 96) scale(1.2)">
+              <path d="M22.5 6v7M19 9.5h7" stroke="#24364B" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M22.5 15c-6.5 0-11 4.5-10 10.5L15 34h15l2.5-8.5c1-6-3.5-10.5-10-10.5z" fill="#3B516B" stroke="#24364B" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M22.5 16.5v15" stroke="#C7D8F5" stroke-width="1.6" stroke-linecap="round"/>
+              <rect x="12" y="34" width="21" height="4.5" rx="2" fill="#3B516B" stroke="#24364B" stroke-width="1.8"/>
+            </g>
+          </svg>
+        </div>
+        <div class="game-meta">
+          <h2 class="game-title">Simple Chess</h2>
+          <p class="game-info">
+            <span>Classic Strategy</span>
+            <span class="game-best" id="chess-best"></span>
+          </p>
+        </div>
+      </a>
+
+      <!-- Add future game cards below by duplicating the <a class="game-card"> block -->
+    </section>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
