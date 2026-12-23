@@ -49,8 +49,11 @@ const FORBIDDEN_PATTERNS = [
   /(^|\/)package(-lock)?\.json$/i
 ];
 
-// 1. Verify every path in sw.js exists in dist/ and is not a test/dev file
+// 1. Verify every path in sw.js exists in dist/, uses clean URLs, and is not a test/dev file
 for (const entry of precacheUrls) {
+  if (/index\.html$/i.test(entry)) {
+    fail(`Precached path "${entry}" must use a clean URL without index.html.`);
+  }
   for (const pattern of FORBIDDEN_PATTERNS) {
     if (pattern.test(entry)) {
       fail(`Forbidden test/dev path listed in sw.js: ${entry}`);
