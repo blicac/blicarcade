@@ -1,4 +1,4 @@
-const CACHE_NAME = 'blicarcade-v9';
+const CACHE_NAME = 'blicarcade-v10';
 
 const PRECACHE_URLS = [
   './',

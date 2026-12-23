@@ -430,6 +430,7 @@ body {
 
 .board {
   width: 100%;
+  max-width: min(100%, 440px, calc(100vh - 235px));
   max-width: min(100%, 440px, calc(100dvh - 235px));
   aspect-ratio: 1 / 1;
   display: grid;
@@ -446,6 +447,7 @@ body {
 .board.board--4 {
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(4, 1fr);
+  max-width: min(100%, 380px, calc(100vh - 210px));
   max-width: min(100%, 380px, calc(100dvh - 210px));
 }
 
@@ -815,6 +817,7 @@ body {
     padding-bottom: calc(var(--safe-bottom) + 8px);
   }
   .board {
+    max-width: min(100%, 400px, calc(100vh - 205px));
     max-width: min(100%, 400px, calc(100dvh - 205px));
   }
   .num-btn {

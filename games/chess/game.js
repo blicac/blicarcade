@@ -159,7 +159,9 @@
       board,
       turn: o.turn || 'w',
       castling: o.castling ? { ...o.castling } : { wK: false, wQ: false, bK: false, bQ: false },
-      enPassant: typeof o.enPassant === 'string' ? algebraicToSq(o.enPassant) : (o.enPassant ?? null),
+      enPassant: typeof o.enPassant === 'string'
+        ? algebraicToSq(o.enPassant)
+        : (typeof o.enPassant === 'number' ? o.enPassant : null),
       lastMove: null,
       captured: { w: [], b: [] },
       history: [],

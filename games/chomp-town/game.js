@@ -661,6 +661,17 @@
 
   // --- Vector Map, Food & Monster Rendering ---
 
+  function drawRoundRect(x, y, w, h, r) {
+    const radius = Math.min(r, w * 0.5, h * 0.5);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
+
   function drawMap() {
     // Pastel park grass
     ctx.fillStyle = '#D9F2DF';
@@ -701,8 +712,7 @@
 
     // Central sunny neighborhood plaza
     ctx.fillStyle = '#FDF5DC';
-    ctx.beginPath();
-    ctx.roundRect(620, 620, 360, 360, 44);
+    drawRoundRect(620, 620, 360, 360, 44);
     ctx.fill();
     ctx.strokeStyle = '#EFE3C2';
     ctx.lineWidth = 4;
@@ -864,12 +874,10 @@
 
       case 'corn':
         ctx.fillStyle = '#FACC15';
-        ctx.beginPath();
-        ctx.roundRect(-r * 0.9, -r * 0.48, r * 1.8, r * 0.96, 9);
+        drawRoundRect(-r * 0.9, -r * 0.48, r * 1.8, r * 0.96, 9);
         ctx.fill();
         ctx.fillStyle = '#86EFAC';
-        ctx.beginPath();
-        ctx.roundRect(-r, -r * 0.52, r * 0.7, r * 1.04, 6);
+        drawRoundRect(-r, -r * 0.52, r * 0.7, r * 1.04, 6);
         ctx.fill();
         break;
 
@@ -907,8 +915,7 @@
 
       case 'crate':
         ctx.fillStyle = '#DEB887';
-        ctx.beginPath();
-        ctx.roundRect(-r, -r * 0.85, r * 2, r * 1.7, 7);
+        drawRoundRect(-r, -r * 0.85, r * 2, r * 1.7, 7);
         ctx.fill();
         ctx.strokeStyle = '#B88954';
         ctx.lineWidth = 3;
@@ -927,8 +934,7 @@
 
       case 'picnic':
         ctx.fillStyle = '#E6B88A';
-        ctx.beginPath();
-        ctx.roundRect(-r, -r * 0.8, r * 2, r * 1.6, 8);
+        drawRoundRect(-r, -r * 0.8, r * 2, r * 1.6, 8);
         ctx.fill();
         ctx.fillStyle = '#FCA5A5';
         ctx.fillRect(-r * 0.8, -r * 0.25, r * 1.6, r * 0.5);
@@ -958,8 +964,7 @@
 
       case 'stall':
         ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath();
-        ctx.roundRect(-r, -r * 0.75, r * 2, r * 1.5, 8);
+        drawRoundRect(-r, -r * 0.75, r * 2, r * 1.5, 8);
         ctx.fill();
         ctx.fillStyle = '#93C5FD';
         for (let sx = -r; sx < r; sx += 15) {
@@ -972,12 +977,10 @@
 
       case 'truck':
         ctx.fillStyle = '#F9A8D4';
-        ctx.beginPath();
-        ctx.roundRect(-r * 1.15, -r * 0.65, r * 2.3, r * 1.3, 12);
+        drawRoundRect(-r * 1.15, -r * 0.65, r * 2.3, r * 1.3, 12);
         ctx.fill();
         ctx.fillStyle = '#E0F2FE';
-        ctx.beginPath();
-        ctx.roundRect(r * 0.45, -r * 0.5, r * 0.55, r, 6);
+        drawRoundRect(r * 0.45, -r * 0.5, r * 0.55, r, 6);
         ctx.fill();
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(-r * 0.85, -r * 0.45, r * 1.05, r * 0.9);

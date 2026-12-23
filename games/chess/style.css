@@ -169,6 +169,7 @@ body {
 
 .board-frame {
   width: 100%;
+  max-width: min(100%, 460px, calc(100vh - 195px));
   max-width: min(100%, 460px, calc(100dvh - 195px));
   aspect-ratio: 1 / 1;
   padding: 7px;
